@@ -1,0 +1,131 @@
+{
+  "project_identity": {
+    "name": "Therapy & Care",
+    "persona": "E1: The Anti-AI Designer",
+    "core_philosophy": "Fusion over Imitation. Calming Therapy meets Anime Comfort.",
+    "emotional_tone": "Safe, Understanding, Immersive, Playful (Comfort Zone)"
+  },
+  "design_system": {
+    "typography": {
+      "headings": {
+        "family": "Fraunces, Playfair Display, serif",
+        "usage": "H1-H3, Hero text, Section titles",
+        "weights": ["300", "600"],
+        "letter_spacing": "tight"
+      },
+      "body": {
+        "family": "DM Sans, Outfit, sans-serif",
+        "usage": "Paragraphs, UI elements, Inputs",
+        "weights": ["400", "500"]
+      },
+      "comfort_zone": {
+        "family": "Fredoka One, Quicksand, rounded-sans",
+        "usage": "Mini-games, Comfort Zone UI"
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "usage": "Data visualizations, Medical ID numbers"
+      }
+    },
+    "colors": {
+      "main_theme": {
+        "name": "Sage & Serenity",
+        "palette": {
+          "primary": "#2A4F4F",
+          "secondary": "#8DA399",
+          "accent": "#E6B8A2",
+          "background": "#F5F5F0",
+          "surface": "#FFFFFF",
+          "text_primary": "#1A2E2E",
+          "text_secondary": "#5C7070"
+        }
+      },
+      "comfort_zone_theme": {
+        "name": "Pastel Dream",
+        "palette": {
+          "primary": "#FFD1DC",
+          "secondary": "#E0F7FA",
+          "accent": "#FFFDD0",
+          "background": "#FFF0F5",
+          "text": "#6A5ACD"
+        }
+      },
+      "admin_theme": {
+        "name": "Clinical Precision",
+        "palette": {
+          "primary": "#0F172A",
+          "secondary": "#64748B",
+          "accent": "#EF4444",
+          "background": "#F8FAFC"
+        }
+      }
+    },
+    "visual_enhancers": {
+      "radius": "rounded-2xl",
+      "shadows": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "glassmorphism": "backdrop-blur-xl bg-white/60 border border-white/20",
+      "textures": "noise-overlay opacity-5 pointer-events-none"
+    }
+  },
+  "layout_strategy": {
+    "landing": "Full-screen interactive 3D canvas with overlay UI. Minimal scroll, more exploration.",
+    "dashboard": "Bento Grid (Mode A). Asymmetric cards. 'Interactive Cards' with 3D elements.",
+    "comfort_zone": "Immersive Full Screen. Gamified UI (floating buttons, bubbly containers).",
+    "forms": "Step-by-step wizards. Clean, centered, distraction-free."
+  },
+  "three_js_strategy": {
+    "global_rules": "Use @react-three/fiber and @react-three/drei. Lazy load heavy models.",
+    "landing_hero": {
+      "type": "Particles/Fluid",
+      "description": "Interactive particles forming calming shapes (brain, heart, leaf) that react to mouse.",
+      "library": "drei/Points or custom shader"
+    },
+    "patient_home": {
+      "type": "Interactive Cards",
+      "description": "Cards that tilt (Vanilla-tilt or R3F) and have 3D icons floating inside.",
+      "library": "framer-motion-3d or tilt.js"
+    },
+    "comfort_zone": {
+      "type": "Low Poly World",
+      "description": "A pastel 3D world (island) users can rotate. Clickable hotpots for mini-games.",
+      "library": "useGLTF, OrbitControls"
+    }
+  },
+  "component_guidelines": {
+    "buttons": "Pill-shaped. Primary: Sage Green bg, White text. Comfort Zone: Pink bg, bounce on hover.",
+    "cards": "Clean white with soft shadow. Hover: slight lift + border color change.",
+    "inputs": "Shadcn Input with customized focus ring (Sage color).",
+    "navigation": "Floating glass navbar. Collapses on scroll down, shows on scroll up."
+  },
+  "assets": {
+    "images": {
+      "doctor_portraits": [
+        "https://images.unsplash.com/photo-1645066928295-2506defde470?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBkb2N0b3IlMjBwb3J0cmFpdCUyMGZyaWVuZGx5fGVufDB8fHx8MTc3MzkyNTA2OXww&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1642975967602-653d378f3b5b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBkb2N0b3IlMjBwb3J0cmFpdCUyMGZyaWVuZGx5fGVufDB8fHx8MTc3MzkyNTA2OXww&ixlib=rb-4.1.0&q=85"
+      ],
+      "comfort_zone_bg": [
+        "https://images.unsplash.com/photo-1696249609590-9c820950816f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxwYXN0ZWwlMjBhbmltZSUyMGxhbmRzY2FwZSUyMGN1dGUlMjBjYWxtaW5nfGVufDB8fHx8MTc3MzkyNTA3MHww&ixlib=rb-4.1.0&q=85"
+      ],
+      "calming_abstract": [
+        "https://images.unsplash.com/photo-1673219498641-e54db77132a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxjYWxtaW5nJTIwbmF0dXJlJTIwYWJzdHJhY3QlMjBtaW5pbWFsfGVufDB8fHx8MTc3MzkyNTA3MXww&ixlib=rb-4.1.0&q=85"
+      ]
+    },
+    "icons": "Use Lucide-React for UI. Use 3D models or Phosphor Icons (Duotone) for feature cards."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup: Install 'framer-motion', '@react-three/fiber', '@react-three/drei', 'lucide-react', 'clsx', 'tailwind-merge'.",
+    "2. Theme: Configure Tailwind with the 'Sage & Serenity' palette. Create a specific 'comfort-zone' class for that theme.",
+    "3. Three.js: Isolate 3D components in a separate folder 'src/components/canvas'. Use Suspense for loading.",
+    "4. Navigation: Ensure the role selection logic routes correctly (Patient -> Dashboard, Doctor -> Doctor Dashboard).",
+    "5. Comfort Zone: This is a critical feature. It must feel like a different app. Use the pastel palette and playful fonts.",
+    "6. Accessibility: Ensure Three.js canvas has aria-labels or fallback content. Contrast ratios must be high (except for background mood elements).",
+    "7. Mock Data: Create a robust mock data file for Doctors, Appointments, and Medicines.",
+    "8. Auth: Mock the Google Auth flow with a simple button that sets a user state."
+  ],
+  "universal_guidelines": [
+    "Do NOT use gradients for text.",
+    "Do NOT use default browser alerts. Use Sonner toasts.",
+    "Ensure 100% responsiveness. Mobile view for Three.js should be optimized (fewer particles, simpler models).",
+    "Use data-testid for all interactive elements."
+  ]
+}
