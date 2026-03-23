@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
-import { ThreeParticleScene } from '@/components/canvas/ThreeScene';
+import { WaveScene, ThreeParticleScene } from '@/components/canvas/ThreeScene';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -160,10 +160,10 @@ export default function PatientDashboard() {
   };
 
   const wellnessCards = [
-    { icon: Heart, title: 'Mindful Breathing', desc: 'Practice deep breathing exercises for calm', color: '#2A4F4F' },
-    { icon: Brain, title: 'Stress Management', desc: 'Learn techniques to manage daily stress', color: '#8DA399' },
-    { icon: Moon, title: 'Sleep Hygiene', desc: 'Improve your sleep quality naturally', color: '#5C7070' },
-    { icon: Smile, title: 'Gratitude Journal', desc: 'Build a positive mindset with daily gratitude', color: '#E6B8A2' },
+    { icon: Heart, title: 'Mindful Breathing', desc: 'Practice deep breathing exercises for calm', color: '#2A4F4F', img: 'https://images.unsplash.com/photo-1767611126731-42ff814c62dd?w=400&h=250&fit=crop' },
+    { icon: Brain, title: 'Stress Management', desc: 'Learn techniques to manage daily stress', color: '#8DA399', img: 'https://images.unsplash.com/photo-1758274530259-9a3b144acc9e?w=400&h=250&fit=crop' },
+    { icon: Moon, title: 'Sleep Hygiene', desc: 'Improve your sleep quality naturally', color: '#5C7070', img: 'https://images.unsplash.com/photo-1772528211145-6aa456e8db34?w=400&h=250&fit=crop' },
+    { icon: Smile, title: 'Gratitude Journal', desc: 'Build a positive mindset with daily gratitude', color: '#E6B8A2', img: 'https://images.unsplash.com/photo-1758274526584-7f42956db4b5?w=400&h=250&fit=crop' },
   ];
 
   return (
@@ -200,58 +200,144 @@ export default function PatientDashboard() {
         {/* Home Tab */}
         {tab === 'home' && (
           <div className="tab-content space-y-8" data-testid="patient-home">
-            <div className="relative rounded-2xl overflow-hidden p-8 md:p-12" style={{ background: 'var(--sage-primary)', minHeight: 200 }}>
-              <div className="absolute inset-0 opacity-30">
-                <ThreeParticleScene variant="dashboard" />
+            {/* Hero with Wave Scene */}
+            <div className="relative rounded-3xl overflow-hidden" style={{ minHeight: 280 }}>
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, #1a3a3a 0%, #2A4F4F 50%, #3a5f5f 100%)' }} />
+              <div className="absolute inset-0 opacity-60">
+                <WaveScene variant="dashboard" />
               </div>
-              <div className="relative z-10">
-                <h1 className="font-display text-3xl sm:text-4xl font-light text-white mb-2">Welcome back, {user?.name?.split(' ')[0]}</h1>
-                <p className="text-white/70 text-sm">Your mental wellness journey continues</p>
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(26,58,58,0.8) 0%, transparent 60%)' }} />
+              <div className="relative z-10 p-8 md:p-12 flex items-end" style={{ minHeight: 280 }}>
+                <div>
+                  <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+                    <p className="text-xs tracking-[0.2em] uppercase mb-3" style={{ color: 'rgba(255,255,255,0.5)' }}>Welcome back</p>
+                    <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-white mb-3">{user?.name?.split(' ')[0]}</h1>
+                    <p className="text-sm text-white/60 max-w-md">Your mental wellness journey continues. Track appointments, connect with therapists, and nurture your well-being.</p>
+                  </motion.div>
+                </div>
+              </div>
+              {/* Floating image */}
+              <div className="absolute top-6 right-8 w-36 h-36 rounded-2xl overflow-hidden hidden lg:block opacity-30 rotate-3"
+                style={{ boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+                <img src="https://images.unsplash.com/photo-1767605785194-dfc2c64635cb?w=300&h=300&fit=crop" alt="" className="w-full h-full object-cover" />
               </div>
             </div>
 
+            {/* Stats Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: 'Consultations', val: dash?.total_consultations || 0, icon: CalIcon },
-                { label: 'Upcoming', val: dash?.upcoming?.length || 0, icon: Clock },
-                { label: 'Reports', val: dash?.reports_count || 0, icon: FileText },
-                { label: 'Prescriptions', val: dash?.prescriptions_count || 0, icon: Pill },
-              ].map(s => (
-                <div key={s.label} className="glass rounded-2xl p-5 wellness-card" data-testid={`stat-${s.label.toLowerCase()}`}>
-                  <s.icon className="w-5 h-5 mb-3" style={{ color: 'var(--sage-primary)' }} />
-                  <p className="text-2xl font-semibold" style={{ color: 'var(--sage-text)' }}>{s.val}</p>
+                { label: 'Consultations', val: dash?.total_consultations || 0, icon: CalIcon, accent: '#2A4F4F' },
+                { label: 'Upcoming', val: dash?.upcoming?.length || 0, icon: Clock, accent: '#8DA399' },
+                { label: 'Reports', val: dash?.reports_count || 0, icon: FileText, accent: '#5C7070' },
+                { label: 'Prescriptions', val: dash?.prescriptions_count || 0, icon: Pill, accent: '#E6B8A2' },
+              ].map((s, i) => (
+                <motion.div key={s.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
+                  className="glass rounded-2xl p-5 wellness-card relative overflow-hidden" data-testid={`stat-${s.label.toLowerCase()}`}>
+                  <div className="absolute top-0 right-0 w-20 h-20 rounded-full opacity-5" style={{ background: s.accent, transform: 'translate(30%, -30%)' }} />
+                  <s.icon className="w-5 h-5 mb-3" style={{ color: s.accent }} />
+                  <p className="text-3xl font-semibold font-display" style={{ color: 'var(--sage-text)' }}>{s.val}</p>
                   <p className="text-xs mt-1" style={{ color: 'var(--sage-text-secondary)' }}>{s.label}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
-            {dash?.upcoming?.length > 0 && (
+            {/* Two Column: Upcoming + Quick Actions */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2">
+                <h3 className="font-display text-xl mb-4 flex items-center gap-2" style={{ color: 'var(--sage-text)' }}>
+                  <Clock className="w-5 h-5" style={{ color: 'var(--sage-primary)' }} /> Upcoming Consultations
+                </h3>
+                {(!dash?.upcoming || dash.upcoming.length === 0) ? (
+                  <div className="glass rounded-2xl p-8 text-center">
+                    <img src="https://images.unsplash.com/photo-1758274531664-6f340855f3a9?w=300&h=200&fit=crop" alt="" className="w-32 h-24 rounded-xl mx-auto mb-4 object-cover opacity-60" />
+                    <p className="text-sm font-medium" style={{ color: 'var(--sage-text)' }}>No upcoming sessions</p>
+                    <p className="text-xs mt-1" style={{ color: 'var(--sage-text-secondary)' }}>Book your first consultation</p>
+                    <Button data-testid="book-from-home" onClick={() => { setTab('consultation'); setSubTab('book'); }} className="rounded-full mt-4 text-xs" style={{ background: 'var(--sage-primary)' }}>
+                      Book Now <ChevronRight className="w-3 h-3 ml-1" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {dash.upcoming.map((c, i) => (
+                      <motion.div key={c.consultation_id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}
+                        className="glass rounded-xl p-5 flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: 'rgba(42,79,79,0.08)' }}>
+                            <Video className="w-5 h-5" style={{ color: 'var(--sage-primary)' }} />
+                          </div>
+                          <div>
+                            <p className="font-medium text-sm" style={{ color: 'var(--sage-text)' }}>{c.doctor_name}</p>
+                            <p className="text-xs" style={{ color: 'var(--sage-text-secondary)' }}>{c.date} at {c.time_slot}</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-xs capitalize">{c.status}</Badge>
+                      </motion.div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Quick Actions */}
               <div>
-                <h3 className="font-display text-xl mb-4" style={{ color: 'var(--sage-text)' }}>Upcoming Consultations</h3>
+                <h3 className="font-display text-xl mb-4" style={{ color: 'var(--sage-text)' }}>Quick Actions</h3>
                 <div className="space-y-3">
-                  {dash.upcoming.map(c => (
-                    <div key={c.consultation_id} className="glass rounded-xl p-4 flex items-center justify-between">
-                      <div>
-                        <p className="font-medium text-sm" style={{ color: 'var(--sage-text)' }}>{c.doctor_name}</p>
-                        <p className="text-xs" style={{ color: 'var(--sage-text-secondary)' }}>{c.date} at {c.time_slot}</p>
+                  {[
+                    { label: 'Book Consultation', icon: CalIcon, onClick: () => { setTab('consultation'); setSubTab('book'); } },
+                    { label: 'My Reports', icon: FileText, onClick: () => setTab('reports') },
+                    { label: 'Emergency', icon: AlertTriangle, onClick: () => setTab('medicine') },
+                    { label: 'Comfort Zone', icon: Sparkles, onClick: () => navigate('/patient/comfort-zone') },
+                  ].map((a, i) => (
+                    <motion.button key={a.label} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}
+                      data-testid={`quick-${a.label.replace(/\s/g, '-').toLowerCase()}`}
+                      onClick={a.onClick}
+                      className="w-full glass rounded-xl p-4 flex items-center gap-3 text-left wellness-card">
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'rgba(42,79,79,0.06)' }}>
+                        <a.icon className="w-4 h-4" style={{ color: 'var(--sage-primary)' }} />
                       </div>
-                      <Badge variant="outline" className="text-xs">{c.status}</Badge>
-                    </div>
+                      <span className="text-sm font-medium" style={{ color: 'var(--sage-text)' }}>{a.label}</span>
+                      <ChevronRight className="w-4 h-4 ml-auto" style={{ color: 'var(--sage-text-secondary)' }} />
+                    </motion.button>
                   ))}
                 </div>
               </div>
-            )}
+            </div>
 
+            {/* Wellness Cards with Images */}
             <div>
-              <h3 className="font-display text-xl mb-4" style={{ color: 'var(--sage-text)' }}>Mental Wellness</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {wellnessCards.map(w => (
-                  <div key={w.title} className="wellness-card glass rounded-2xl p-6 cursor-pointer" data-testid={`wellness-${w.title.replace(/\s/g, '-').toLowerCase()}`}>
-                    <w.icon className="w-8 h-8 mb-4" style={{ color: w.color }} />
-                    <h4 className="font-semibold text-sm mb-1" style={{ color: 'var(--sage-text)' }}>{w.title}</h4>
-                    <p className="text-xs leading-relaxed" style={{ color: 'var(--sage-text-secondary)' }}>{w.desc}</p>
-                  </div>
+              <h3 className="font-display text-xl mb-2" style={{ color: 'var(--sage-text)' }}>Mental Wellness</h3>
+              <p className="text-xs mb-6" style={{ color: 'var(--sage-text-secondary)' }}>Resources to support your healing journey</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {wellnessCards.map((w, i) => (
+                  <motion.div key={w.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }}
+                    className="wellness-card rounded-2xl overflow-hidden cursor-pointer group" data-testid={`wellness-${w.title.replace(/\s/g, '-').toLowerCase()}`}
+                    style={{ background: 'var(--sage-surface)' }}>
+                    <div className="relative h-36 overflow-hidden">
+                      <img src={w.img} alt={w.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                      <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${w.color}CC 0%, transparent 60%)` }} />
+                      <w.icon className="absolute bottom-3 left-4 w-6 h-6 text-white" />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-semibold text-sm mb-1" style={{ color: 'var(--sage-text)' }}>{w.title}</h4>
+                      <p className="text-xs leading-relaxed" style={{ color: 'var(--sage-text-secondary)' }}>{w.desc}</p>
+                    </div>
+                  </motion.div>
                 ))}
+              </div>
+            </div>
+
+            {/* Motivational Banner */}
+            <div className="relative rounded-2xl overflow-hidden p-8" style={{ background: 'linear-gradient(135deg, rgba(42,79,79,0.05) 0%, rgba(141,163,153,0.08) 100%)' }}>
+              <div className="absolute top-0 right-0 w-40 h-40 opacity-10">
+                <ThreeParticleScene variant="dashboard" />
+              </div>
+              <div className="relative flex items-center gap-6">
+                <div className="hidden md:block w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0">
+                  <img src="https://images.unsplash.com/photo-1767611123906-04a7f3cb7e5e?w=150&h=150&fit=crop" alt="" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <p className="font-display text-lg" style={{ color: 'var(--sage-text)' }}>"The greatest wealth is health."</p>
+                  <p className="text-xs mt-1" style={{ color: 'var(--sage-text-secondary)' }}>- Virgil</p>
+                </div>
               </div>
             </div>
           </div>
